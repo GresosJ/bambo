@@ -11,6 +11,13 @@ const CONTATO = {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const suave = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
+  // idioma: o que a pessoa escolheu; senão, o primeiro do sistema dela que o site tem; senão, português
+  const LINGUAS = { pt: "pt-BR", en: "en", es: "es" };
+  const guarda = v => { try { if (v) localStorage.setItem("idioma", v); return localStorage.getItem("idioma"); } catch { return null; } };
+  const doSistema = () => (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map(l => l.slice(0, 2).toLowerCase()).find(l => LINGUAS[l]);
+  let lingua = [new URLSearchParams(location.search).get("lang"), guarda(), doSistema()].find(l => LINGUAS[l]) || "pt";
+  const t = s => (lingua !== "pt" && TRADUCOES[s]?.[lingua]) || s;
+
   // contato
   const link = (el, href, texto) => { const a = document.createElement("a"); a.href = href; a.textContent = texto; a.target = "_blank"; a.rel = "noopener"; el.replaceChildren(a); };
   $("#c-endereco").textContent = CONTATO.endereco || "Maragogi, Alagoas";
@@ -32,14 +39,14 @@ const CONTATO = {
 
   // menu do celular
   const topo = $("#topo"), abrir = $("#abrir");
-  const alterna = v => { topo.classList.toggle("aberto", v); abrir.setAttribute("aria-expanded", v); abrir.setAttribute("aria-label", v ? "Fechar menu" : "Abrir menu"); document.body.style.overflow = v ? "hidden" : ""; $("main").inert = $("footer").inert = v; };
+  const alterna = v => { topo.classList.toggle("aberto", v); abrir.setAttribute("aria-expanded", v); abrir.setAttribute("aria-label", t(v ? "Fechar menu" : "Abrir menu")); document.body.style.overflow = v ? "hidden" : ""; $("main").inert = $("footer").inert = v; };
   $("#n-horario").textContent = CONTATO.horario;
   $("#n-rota").href = CONTATO.rota || CONTATO.mapa;
   if (CONTATO.whatsapp) $("#n-whatsapp").href = "https://wa.me/" + CONTATO.whatsapp; else $("#n-whatsapp").hidden = true;
   abrir.onclick = () => alterna(!topo.classList.contains("aberto"));
   $("#nav").onclick = e => { if (e.target.closest("a")) alterna(false); };
   addEventListener("keydown", e => { if (e.key === "Escape") alterna(false); });
-  matchMedia("(min-width: 901px)").onchange = () => alterna(false);
+  matchMedia("(min-width: 961px)").onchange = () => alterna(false);
 
   // fotos do hero
   const slides = $$("#slides img"), barras = $$("#ritmo button");
@@ -57,8 +64,10 @@ const CONTATO = {
 
   // frase que acende palavra a palavra
   const frase = $("#manifesto");
-  frase.innerHTML = frase.textContent.split(" ").map(p => `<span>${p}</span>`).join(" ");
-  const palavras = [...frase.children];
+  const fraseBase = frase.textContent;
+  let palavras = [];
+  const escreveFrase = () => { frase.innerHTML = t(fraseBase).split(" ").map(p => `<span>${p}</span>`).join(" "); palavras = [...frase.children]; };
+  escreveFrase();
 
   // entradas ao rolar
   const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("viu"); olho.unobserve(e.target); } }), { threshold: .12 });
@@ -101,29 +110,35 @@ const CONTATO = {
   // cardápio
   const lista = $("#lista"), caps = $("#caps"), busca = $("#busca"), capfoto = $("#capfoto");
   const limpa = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const reais = n => "R$ " + n.toFixed(2).replace(".", ",");
+  const reais = n => "R$ " + (lingua === "en" ? n.toFixed(2) : n.toFixed(2).replace(".", ","));
   const todos = [...CARDAPIO.comer, ...CARDAPIO.beber];
   let cap = 0;
   caps.innerHTML = CAPITULOS.map((c, i) => `<button data-i="${i}">${c.nome}</button>`).join("");
 
+  // a busca aceita o nome no idioma do site e em português
+  const acha = (s, q) => limpa(s + " " + t(s)).includes(q);
+  const comidas = new Set(CARDAPIO.comer);
+  // nos pratos traduzidos fica também o nome em português, para fazer o pedido
+  const original = (a, g) => t(a) !== a && comidas.has(g) ? `<i lang="pt-BR">${a}</i>` : "";
   function desenha() {
     const q = limpa(busca.value.trim()), c = CAPITULOS[cap];
     const gs = q
-      ? todos.map(g => ({ ...g, itens: limpa(g.nome).includes(q) ? g.itens : g.itens.filter(i => limpa(i[0] + " " + (i[2] || "")).includes(q)) })).filter(g => g.itens.length)
+      ? todos.map(g => ({ ...g, de: g, itens: acha(g.nome, q) ? g.itens : g.itens.filter(i => acha(i[0], q) || acha(i[2] || "", q)) })).filter(g => g.itens.length)
       : c.grupos.map(id => todos.find(g => g.id === id));
     let n = 0;
     const vez = () => `style="--i:${Math.min(n++, 22)}"`;
-    lista.innerHTML = gs.map(g => `<div class="grupo"><h3 ${vez()}>${g.nome}${g.nota ? `<small>${g.nota}</small>` : ""}</h3>
-      <ul${g.itens.some(i => i[2]) ? "" : ` class="curta"`}>${g.itens.map(([a, p, d]) => `<li ${vez()}><b>${a}</b><span>${reais(p)}</span>${d ? `<p>${d}</p>` : ""}</li>`).join("")}</ul></div>`).join("")
-      || `<p>Nada encontrado. Tente outro nome, como “camarão” ou “suco”.</p>`;
+    lista.innerHTML = gs.map(g => `<div class="grupo"><h3 ${vez()}>${t(g.nome)}${g.nota ? `<small>${t(g.nota)}</small>` : ""}</h3>
+      <ul${g.itens.some(i => i[2]) ? "" : ` class="curta"`}>${g.itens.map(([a, p, d]) => `<li ${vez()}><b>${t(a)}${original(a, g.de || g)}</b><span>${reais(p)}</span>${d ? `<p>${t(d)}</p>` : ""}</li>`).join("")}</ul></div>`).join("")
+      || `<p>${t("Nada encontrado. Tente outro nome, como “camarão” ou “suco”.")}</p>`;
     caps.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", !q && i === cap));
     const src = `img/${c.foto}.webp`, antes = capfoto.lastElementChild;
     if (antes?.getAttribute("src") !== src) {
-      const img = new Image(); img.src = src; img.alt = c.alt;
+      const img = new Image(); img.src = src;
       if (antes) antes.alt = "";
       capfoto.append(img);
       while (capfoto.children.length > 2) capfoto.firstElementChild.remove();
     }
+    capfoto.lastElementChild.alt = t(c.alt);
   }
   const abre = i => { cap = i; busca.value = ""; desenha(); const b = caps.children[i]; caps.scrollTo({ left: b.offsetLeft - 40, behavior: suave }); };
   caps.onclick = e => {
@@ -134,6 +149,30 @@ const CONTATO = {
   busca.oninput = desenha;
   $$("[data-cap]").forEach(b => b.onclick = () => { abre(+b.dataset.cap); $("#cardapio").scrollIntoView({ behavior: suave }); });
   desenha();
+
+  // troca de idioma: guarda o português de cada texto e escreve por cima
+  const base = new Map(), fora = "script, style, #lista, #capfoto, #manifesto, #abrir, #lingua button";
+  function traduz() {
+    const nos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (nos.nextNode()) {
+      const n = nos.currentNode;
+      if (n.data.trim() && !base.has(n) && !n.parentElement.closest(fora)) base.set(n, n.data);
+    }
+    base.forEach((pt, n) => { const s = pt.trim(); n.data = pt.replace(s, () => t(s)); });
+    $$("[alt], [aria-label]").concat($('meta[name="description"]')).forEach(e => {
+      if (e.closest(fora)) return;
+      for (const a of ["alt", "aria-label", "content"]) if (e.getAttribute(a)) { e["pt-" + a] ??= e.getAttribute(a); e.setAttribute(a, t(e["pt-" + a])); }
+    });
+    document.documentElement.lang = LINGUAS[lingua];
+    abrir.setAttribute("aria-label", t(topo.classList.contains("aberto") ? "Fechar menu" : "Abrir menu"));
+    $$("#lingua button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lingua));
+  }
+  $("#lingua").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    lingua = guarda(b.dataset.l) || b.dataset.l;
+    traduz(); escreveFrase(); desenha(); rolou();
+  };
+  traduz();
 
   // carrossel do bar: quatro cópias da fila, para a volta não ter começo nem fim
   const trilho = $("#trilho"), originais = [...trilho.children];
