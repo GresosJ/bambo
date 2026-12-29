@@ -1,7 +1,14 @@
-# Site estático: não há build, o Netlify publica a pasta como está.
+# O build só copia o site para dist. As funções em netlify/functions tratam do Instagram.
 [build]
-  publish = "."
-  command = ""
+  publish = "dist"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# As fotos do Instagram passam pelo Netlify, que as reduz e guarda.
+[images]
+  remote_images = ['https://[^/]+\.cdninstagram\.com/.*', 'https://[^/]+\.fbcdn\.net/.*']
 
 [[headers]]
   for = "/*"

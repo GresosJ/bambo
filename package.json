@@ -1,0 +1,14 @@
+{
+  "name": "bamboo-lounge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node netlify/montar.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  }
+}

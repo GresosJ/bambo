@@ -19,7 +19,8 @@ Fechar menu|Close menu|Cerrar menú
 Idioma|Language|Idioma
 Entre a piscina|Between the pool|Entre la piscina
 e o mar|and the sea|y el mar
-Restaurante e lounge em Maragogi, Alagoas|Restaurant and lounge in Maragogi, Brazil|Restaurante y lounge en Maragogi, Brasil
+Beach Club em Maragogi|Beach club in Maragogi, Brazil|Beach club en Maragogi, Brasil
+Publicação do Bamboo Lounge no Instagram|Bamboo Lounge post on Instagram|Publicación de Bamboo Lounge en Instagram
 Ver o cardápio|See the menu|Ver la carta
 Foto 1|Photo 1|Foto 1
 Foto 2|Photo 2|Foto 2

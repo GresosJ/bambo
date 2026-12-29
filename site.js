@@ -177,6 +177,27 @@ const CONTATO = {
   };
   traduz();
 
+  // últimas publicações do Instagram: cada foto só troca depois de carregada; se algo falhar ficam as do site
+  async function publicacoes() {
+    const r = await fetch("/api/instagram");
+    const { posts } = r.ok ? await r.json() : {};
+    const quadros = $$(".grade .quadro");
+    // com menos de cinco ficaria uma mistura de fotos da casa e do Instagram
+    if (!Array.isArray(posts) || posts.length < quadros.length) return;
+    quadros.forEach((a, i) => {
+      const p = posts[i], nova = new Image();
+      nova.onload = () => {
+        const img = a.querySelector("img");
+        img["pt-alt"] = p.alt || "Publicação do Bamboo Lounge no Instagram";
+        img.alt = t(img["pt-alt"]); img.src = p.img; a.href = p.link;
+      };
+      nova.src = p.img;
+    });
+  }
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { o.disconnect(); publicacoes().catch(() => {}); }
+  }, { rootMargin: "1200px" }).observe($(".grade"));
+
   // carrossel do bar: quatro cópias da fila, para a volta não ter começo nem fim
   const trilho = $("#trilho"), originais = [...trilho.children];
   for (let n = 0; n < 3; n++) originais.forEach(o => { const c = o.cloneNode(); c.alt = ""; c.setAttribute("aria-hidden", "true"); trilho.append(c); });
