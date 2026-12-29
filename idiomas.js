@@ -19,7 +19,7 @@ Fechar menu|Close menu|Cerrar menú
 Idioma|Language|Idioma
 Entre a piscina|Between the pool|Entre la piscina
 e o mar|and the sea|y el mar
-Beach Club em Maragogi|Beach club in Maragogi, Brazil|Beach club en Maragogi, Brasil
+Beach Club em Peroba, Maragogi, Alagoas|Beach club in Peroba, Maragogi, Brazil|Beach club en Peroba, Maragogi, Brasil
 Publicação do Bamboo Lounge no Instagram|Bamboo Lounge post on Instagram|Publicación de Bamboo Lounge en Instagram
 Ver o cardápio|See the menu|Ver la carta
 Foto 1|Photo 1|Foto 1
