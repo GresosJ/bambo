@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bamboo Lounge</title>
+<meta name="claude:search" content="Site do restaurante Bamboo Lounge, em Maragogi, Alagoas. Abre com fotos em tela cheia reveladas por hastes de bambu e segue com a casa, a cozinha, o cardápio completo com preços e busca, o bar, a galeria, um mapa ilustrado em verde e branco e o contato. Visual branco e verde, editorial, com animações ao rolar a página.">
+<meta name="description" content="Bamboo Lounge, em Maragogi (AL): cozinha do mar e coquetéis entre a piscina e a praia. Veja o cardápio completo com preços.">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="topo" id="topo">
+  <a href="#inicio" class="marca" aria-label="Bamboo Lounge, início"><img class="lb" src="img/logo-branco.png" alt="" width="640" height="254"><img class="lv" src="img/logo-verde.png" alt="" width="640" height="254"></a>
+  <nav id="nav" aria-label="Principal">
+    <div class="nav-hastes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <a href="#casa">A casa</a><a href="#cozinha">Cozinha</a><a href="#cardapio">Cardápio</a><a href="#bar">Bar</a><a href="#galeria">Galeria</a><a href="#mapa">Localização</a><a href="#contato">Contato</a>
+    <div class="nav-pe">
+      <p id="n-horario"></p>
+      <div><a id="n-whatsapp" target="_blank" rel="noopener">WhatsApp</a><a id="n-rota" target="_blank" rel="noopener">Como chegar</a></div>
+    </div>
+  </nav>
+  <button id="abrir" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><i></i><i></i></button>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="slides" id="slides">
+    <img class="on" src="img/hero.webp" alt="Vista aérea do Bamboo Lounge, com a piscina, os quiosques de palha e o mar turquesa" fetchpriority="high">
+    <img src="img/hero-spritz.webp" alt="Spritz com alecrim sobre mesa de palha">
+    <img src="img/mar.webp" alt="Recifes e águas turquesa vistos do alto">
+  </div>
+  <div class="hastes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="frase">
+    <h1><span><b>Entre a piscina</b></span> <span><b>e o mar</b></span></h1>
+    <p>Restaurante e lounge em Maragogi, Alagoas</p>
+    <a class="botao" href="#cardapio">Ver o cardápio</a>
+  </div>
+  <div class="ritmo" id="ritmo"><button aria-label="Foto 1"><i></i></button><button aria-label="Foto 2"><i></i></button><button aria-label="Foto 3"><i></i></button></div>
+</section>
+
+<section id="casa" class="casa">
+  <figure class="quadro a"><img src="img/amigas.webp" alt="Duas amigas sorrindo diante dos quiosques de palha" loading="lazy"></figure>
+  <p class="manifesto" id="manifesto">Sombra de palha, água fresca e o azul de Alagoas do outro lado dos coqueiros. No Bamboo, o almoço não tem hora para acabar.</p>
+  <figure class="quadro b"><img src="img/praia.webp" alt="Coqueiros e mar azul-turquesa vistos do alto" loading="lazy"></figure>
+</section>
+
+<section id="cozinha" class="cozinha">
+  <article>
+    <figure class="quadro"><img src="img/salmao.webp" alt="Filé de salmão grelhado com batata sauté e arroz de brócolis" loading="lazy"></figure>
+    <div class="sobe"><h2>Filé de salmão</h2><p>Grelhado no azeite, com arroz de brócolis, batata sauté e molho de maracujá.</p><button class="fio" data-cap="0">Ver pratos do mar</button></div>
+  </article>
+  <article>
+    <figure class="quadro"><img src="img/mesa.webp" alt="Cliente saboreando camarões sob a palha" loading="lazy"></figure>
+    <div class="sobe"><h2>Camarões</h2><p>À milanesa, ao pomodoro, na moqueca ou simplesmente ao alho e óleo. Para dividir sem pressa.</p><button class="fio" data-cap="2">Ver petiscos</button></div>
+  </article>
+</section>
+
+<section class="mar" id="mar">
+  <div class="fixo">
+    <img src="img/mar.webp" alt="Recifes de Maragogi e águas turquesa vistos do alto" loading="lazy">
+    <h2>O mar de Maragogi é a nossa vista e o nosso cardápio</h2>
+  </div>
+</section>
+
+<section id="cardapio" class="cardapio">
+  <div class="cab sobe">
+    <h2>Cardápio</h2>
+    <label class="busca"><span>Buscar um prato ou bebida</span><input id="busca" type="search" autocomplete="off"></label>
+  </div>
+  <div id="caps" class="caps" role="group" aria-label="Capítulos do cardápio"></div>
+  <div class="corpo">
+    <figure id="capfoto"></figure>
+    <div id="lista"></div>
+  </div>
+  <p class="aviso">Preços em reais. Se tiver alguma alergia, avise o garçom antes de pedir.</p>
+</section>
+
+<section id="bar" class="bar">
+  <div class="cab2 sobe">
+    <div><h2>O bar</h2><p>Caipirinhas, spritz, gin e coquetéis de frutas, com ou sem álcool.</p></div>
+    <div class="setas"><button data-rola="-1" aria-label="Foto anterior">←</button><button data-rola="1" aria-label="Próxima foto">→</button></div>
+  </div>
+  <div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Fotos dos drinks">
+    <img src="img/rede.webp" alt="Spritz servido na rede" loading="lazy">
+    <img src="img/verde.webp" alt="Cliente bebendo um drink verde perto da piscina" loading="lazy">
+    <img src="img/spritz.webp" alt="Taça de spritz com alecrim sobre mesa de palha" loading="lazy">
+    <img src="img/azul.webp" alt="Brinde com drinks azul e branco" loading="lazy">
+    <img src="img/caipi.webp" alt="Caipirinha com limão sob a palha" loading="lazy">
+  </div>
+</section>
+
+<section id="galeria" class="galeria">
+  <h2 class="sobe">Dias no Bamboo</h2>
+  <div class="grade" id="grade">
+    <button class="quadro"><img src="img/pet.webp" alt="Mulher com seu cachorro no colo, sob os coqueiros" loading="lazy"></button>
+    <button class="quadro"><img src="img/coqueiro.webp" alt="Coqueiro contra o céu azul" loading="lazy"></button>
+    <button class="quadro"><img src="img/garfada.webp" alt="Camarão em primeiro plano" loading="lazy"></button>
+    <button class="quadro"><img src="img/cao.webp" alt="Cachorrinho feliz na areia" loading="lazy"></button>
+    <button class="quadro"><img src="img/panela.webp" alt="Prato servido na panela sobre mesa de madeira" loading="lazy"></button>
+  </div>
+</section>
+
+<section id="mapa" class="mapa" aria-labelledby="t-mapa">
+  <div class="tela">
+    <img src="img/mapa.svg" alt="" loading="lazy">
+    <svg viewBox="0 0 1800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa da Praia de Peroba com a localização do Bamboo Lounge, à beira-mar">
+      <g class="ondas"><path d="M1430 5l-23 35l-121 144l-196 218l-66 71l-65 65l-50 58l-37 47l-77 92l-60 66l-118 149l-30 45"/><path d="M1452 24l-3 0l-22 32l-122 145l-196 219l-157 165l-60 75l-78 92l-59 66l-124 158l3 0"/><path d="M1470 58l-3 0l-14 20l-123 146l-195 218l-158 166l-59 74l-78 92l-60 66l-79 102l4 0"/><path d="M1493 100l-4 0l-128 153l-195 217l-157 166l-59 73l-78 92l-59 66l-25 33l4 0"/><path d="M1516 150l-3 0l-115 136l-194 217l-158 166l-58 73l-92 108l4 0"/></g>
+      <path class="estrada" pathLength="1" d="M1273 -20l-36 44l-51 67l-47 54l-87 112l-32 38l-148 187l-23 26l-20 20l-53 49l-94 69l-177 134l-25 26l-8 12l-20 40l-57 162"/>
+      <text class="praia" transform="translate(822 800) rotate(-49.5)">Praia de Peroba</text>
+      <g class="pino">
+        <circle class="eco" cx="900" cy="500" r="16"/>
+        <circle cx="900" cy="500" r="9" fill="#143528" stroke="#fff" stroke-width="4"/>
+        <g class="placa"><path d="M790 356h220v106h-96l-14 20-14-20h-96z" fill="#143528"/><image href="img/logo-branco.png" x="820" y="378" width="160" height="63.5"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="ficha sobe">
+    <h2 id="t-mapa">Na Praia de Peroba</h2>
+    <p id="m-endereco"></p>
+    <p id="m-horario"></p>
+    <a class="rota" id="m-rota" target="_blank" rel="noopener">Como chegar</a>
+    <small>Dados do mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Overture Maps</small>
+  </div>
+</section>
+</main>
+
+<footer id="contato" class="rodape">
+  <div class="colunas sobe">
+    <a class="selo" href="#inicio" aria-label="Voltar ao início"><img src="img/logo-branco.png" alt="Bamboo Lounge" width="640" height="254"></a>
+    <div><h2>Visite</h2><p id="c-endereco"></p><p id="c-mapa"></p></div>
+    <div><h2>Horário</h2><p id="c-horario"></p></div>
+    <div><h2>Fale com a gente</h2><p class="rot">WhatsApp</p><p id="c-whatsapp"></p><p class="rot">Instagram</p><p id="c-instagram"></p></div>
+    <div><h2>Pagamento</h2><p>Débito e crédito à vista</p><p>Pix e dinheiro</p></div>
+  </div>
+  <div class="base">
+    <nav aria-label="Rodapé"><a href="#casa">A casa</a><a href="#cozinha">Cozinha</a><a href="#cardapio">Cardápio</a><a href="#bar">Bar</a><a href="#galeria">Galeria</a><a href="#mapa">Localização</a></nav>
+    <a href="#inicio">Voltar ao início</a>
+  </div>
+</footer>
+
+<dialog id="foto" aria-label="Foto ampliada"><button class="fechar">Fechar</button><img alt=""></dialog>
+
+<script src="menu.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
