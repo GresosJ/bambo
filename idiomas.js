@@ -57,8 +57,10 @@ Fale com a gente|Get in touch|Contáctenos
 Pagamento|Payment|Pago
 Débito e crédito à vista|Debit and credit cards, no instalments|Débito y crédito en un solo pago
 Pix e dinheiro|Pix and cash|Pix y efectivo
-Foto ampliada|Enlarged photo|Foto ampliada
-Fechar|Close|Cerrar
+Siga o dia a dia da casa em|Follow our days on|Siga el día a día de la casa en
+e marque a gente nas suas fotos.|and tag us in your photos.|y etiquétenos en sus fotos.
+Seguir no Instagram|Follow on Instagram|Seguir en Instagram
+Ver no Instagram|See on Instagram|Ver en Instagram
 Bamboo Lounge, em Maragogi (AL): cozinha do mar e coquetéis entre a piscina e a praia. Veja o cardápio completo com preços.|Bamboo Lounge in Maragogi, Brazil: seafood and cocktails between the pool and the beach. See the full menu with prices.|Bamboo Lounge en Maragogi, Brasil: cocina de mar y cócteles entre la piscina y la playa. Vea la carta completa con precios.
 Vista aérea do Bamboo Lounge, com a piscina, os quiosques de palha e o mar turquesa|Aerial view of Bamboo Lounge with the pool, the thatched huts and the turquoise sea|Vista aérea de Bamboo Lounge con la piscina, las palapas y el mar turquesa
 Spritz com alecrim sobre mesa de palha|Spritz with rosemary on a wicker table|Spritz con romero sobre una mesa de mimbre

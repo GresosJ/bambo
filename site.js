@@ -27,7 +27,10 @@ const CONTATO = {
     const n = CONTATO.whatsapp.replace(/\D/g, "");
     link($("#c-whatsapp"), "https://wa.me/" + n, "+" + n.replace(/^(\d\d)(\d\d)(\d+)(\d{4})$/, "$1 $2 $3-$4"));
   } else $("#c-whatsapp").textContent = "WhatsApp em breve";
-  link($("#c-instagram"), "https://www.instagram.com/" + CONTATO.instagram + "/", "@" + CONTATO.instagram);
+  const insta = "https://www.instagram.com/" + CONTATO.instagram + "/";
+  link($("#c-instagram"), insta, "@" + CONTATO.instagram);
+  $$("[data-insta]").forEach(a => { a.href = insta; a.target = "_blank"; a.rel = "noopener"; });
+  $(".arroba").textContent = "@" + CONTATO.instagram;
 
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const limite = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -207,9 +210,4 @@ const CONTATO = {
   $$("[data-rola]").forEach(b => b.onclick = () => rola(+b.dataset.rola));
   trilho.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); rola(d); } };
   centra();
-
-  // galeria ampliada
-  const dlg = $("#foto");
-  $("#grade").onclick = e => { const i = e.target.closest("button")?.querySelector("img"); if (i) { const g = dlg.querySelector("img"); g.src = i.src; g.alt = i.alt; dlg.showModal(); } };
-  dlg.onclick = e => { if (e.target.tagName !== "IMG") dlg.close(); };
 }
